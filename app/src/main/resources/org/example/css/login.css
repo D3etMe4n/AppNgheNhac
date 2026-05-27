@@ -1,0 +1,112 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   login.css  —  Login Screen Styles
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Full-screen container with dark gradient background */
+#loginRoot {
+    -fx-background-color: linear-gradient(to bottom right, #0a0a0a, #1a1a1a);
+}
+
+/* Centered card */
+#loginCard {
+    -fx-background-color: -fx-bg-elevated;
+    -fx-background-radius: 16px;
+    -fx-padding: 40px 48px;
+    -fx-pref-width: 420px;
+    -fx-max-width: 420px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.7), 40, 0, 0, 8);
+    -fx-alignment: center;
+    -fx-spacing: 0;
+}
+
+/* App logo area */
+#loginLogo {
+    -fx-font-size: 40px;
+    -fx-text-fill: -fx-accent-color;
+    -fx-alignment: center;
+}
+
+#loginAppName {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-primary;
+    -fx-alignment: center;
+}
+
+#loginTagline {
+    -fx-font-size: 13px;
+    -fx-text-fill: -fx-text-muted;
+    -fx-alignment: center;
+}
+
+/* Form fields */
+#loginServerUrl,
+#loginUsername,
+#loginPassword {
+    -fx-pref-width: 320px;
+    -fx-font-size: 14px;
+}
+
+/* Field group label */
+.login-field-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-secondary;
+    -fx-letter-spacing: 0.5px;
+}
+
+/* Login button */
+#loginButton {
+    -fx-pref-width: 320px;
+    -fx-pref-height: 48px;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-color: -fx-accent-color;
+    -fx-text-fill: white;
+    -fx-background-radius: 24px;
+    -fx-cursor: hand;
+}
+#loginButton:hover {
+    -fx-background-color: -fx-accent-hover;
+    -fx-effect: dropshadow(gaussian, -fx-accent-color, 12, 0.3, 0, 0);
+}
+#loginButton:pressed {
+    -fx-background-color: -fx-accent-active;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* Status / error label */
+#loginStatus {
+    -fx-font-size: 12px;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+    -fx-wrap-text: true;
+}
+
+#loginStatus.error {
+    -fx-text-fill: -fx-error;
+}
+
+#loginStatus.success {
+    -fx-text-fill: -fx-success;
+}
+
+#loginStatus.loading {
+    -fx-text-fill: -fx-text-muted;
+}
+
+/* Divider line between logo and form */
+.login-divider {
+    -fx-border-color: transparent transparent -fx-border-subtle transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-pref-height: 1px;
+}
+
+/* Light-mode overrides */
+.root.light-mode #loginRoot {
+    -fx-background-color: linear-gradient(to bottom right, #e8e8e8, #f5f5f5);
+}
+.root.light-mode #loginCard {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 24, 0, 0, 4);
+}

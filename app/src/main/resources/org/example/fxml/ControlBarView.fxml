@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<HBox id="controlBar"
+      alignment="CENTER"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.controller.ControlBarController">
+
+    <!-- ══ LEFT: Now Playing Info (30%) ══════════════════════════════════ -->
+    <HBox id="nowPlayingBox" alignment="CENTER_LEFT" spacing="12" HBox.hgrow="NEVER">
+        <HBox.margin><Insets right="16"/></HBox.margin>
+
+        <!-- Cover art thumbnail -->
+        <ImageView fx:id="coverArtView" id="nowPlayingCover"
+                   fitWidth="56" fitHeight="56" preserveRatio="true"/>
+
+        <!-- Title + Artist -->
+        <VBox id="nowPlayingTextBox" spacing="2">
+            <Label fx:id="songTitleLabel" id="nowPlayingTitle" text=""/>
+            <Label fx:id="artistLabel" id="nowPlayingArtist" text=""/>
+        </VBox>
+
+        <!-- Heart / Star button -->
+        <Button fx:id="starButton" id="starBtn" styleClass="icon-btn" onAction="#onToggleStar">
+            <graphic><FontIcon fx:id="starIcon" iconLiteral="far-heart" iconSize="16"/></graphic>
+        </Button>
+    </HBox>
+
+    <!-- ══ CENTER: Playback Controls (40%) ══════════════════════════════ -->
+    <VBox id="playbackBox" alignment="CENTER" HBox.hgrow="ALWAYS">
+
+        <!-- Control buttons row -->
+        <HBox id="playbackButtons" alignment="CENTER" spacing="4">
+            <!-- Shuffle -->
+            <Button fx:id="shuffleButton" id="shuffleBtn" styleClass="icon-btn" onAction="#onShuffle">
+                <graphic><FontIcon iconLiteral="fas-random" iconSize="16"/></graphic>
+            </Button>
+
+            <!-- Previous -->
+            <Button fx:id="prevButton" id="prevBtn" styleClass="icon-btn" onAction="#onPrevious">
+                <graphic><FontIcon iconLiteral="fas-step-backward" iconSize="18"/></graphic>
+            </Button>
+
+            <!-- Play / Pause (main button) -->
+            <Button fx:id="playPauseButton" id="playPauseBtn" onAction="#onPlayPause">
+                <graphic><FontIcon fx:id="playPauseIcon" iconLiteral="fas-play" iconSize="16"/></graphic>
+            </Button>
+
+            <!-- Next -->
+            <Button fx:id="nextButton" id="nextBtn" styleClass="icon-btn" onAction="#onNext">
+                <graphic><FontIcon iconLiteral="fas-step-forward" iconSize="18"/></graphic>
+            </Button>
+
+            <!-- Repeat -->
+            <Button fx:id="repeatButton" id="repeatBtn" styleClass="icon-btn" onAction="#onRepeat">
+                <graphic><FontIcon fx:id="repeatIcon" iconLiteral="fas-redo-alt" iconSize="16"/></graphic>
+            </Button>
+        </HBox>
+
+        <!-- Seek slider row -->
+        <HBox id="seekRow" alignment="CENTER" spacing="8">
+            <Label fx:id="currentTimeLabel" id="currentTimeLabel" text="0:00"/>
+            <Slider fx:id="seekSlider" id="seekSlider" HBox.hgrow="ALWAYS" min="0" max="1" value="0"/>
+            <Label fx:id="totalTimeLabel" id="totalTimeLabel" text="0:00"/>
+        </HBox>
+
+    </VBox>
+
+    <!-- ══ RIGHT: Volume + Speed + Queue (30%) ══════════════════════════ -->
+    <HBox id="rightControls" alignment="CENTER_RIGHT" spacing="8" HBox.hgrow="NEVER">
+        <HBox.margin><Insets left="16"/></HBox.margin>
+
+        <!-- Volume icon -->
+        <Button fx:id="muteButton" id="muteBtn" styleClass="icon-btn" onAction="#onToggleMute">
+            <graphic><FontIcon fx:id="volumeIcon" id="volumeIcon" iconLiteral="fas-volume-up" iconSize="16"/></graphic>
+        </Button>
+
+        <!-- Volume slider -->
+        <Slider fx:id="volumeSlider" id="volumeSlider" min="0" max="1" value="0.8" prefWidth="90"/>
+
+        <!-- Playback speed combo -->
+        <ComboBox fx:id="speedCombo" id="speedCombo" prefWidth="64" onAction="#onSpeedChange"/>
+
+        <!-- Queue panel toggle -->
+        <Button fx:id="queueButton" id="queueBtn" styleClass="icon-btn" onAction="#onToggleQueue">
+            <graphic><FontIcon iconLiteral="fas-list-ul" iconSize="16"/></graphic>
+        </Button>
+
+    </HBox>
+
+</HBox>

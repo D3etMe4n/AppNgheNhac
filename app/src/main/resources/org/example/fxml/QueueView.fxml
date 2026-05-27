@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox id="queuePanel"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.controller.QueueController">
+
+    <!-- Header -->
+    <HBox id="queueHeader" alignment="CENTER_LEFT" spacing="0">
+        <Label text="Play Queue" styleClass="label title-medium" HBox.hgrow="ALWAYS"/>
+        <Button onAction="#onClearQueue" styleClass="icon-btn">
+            <graphic><FontIcon iconLiteral="fas-trash-alt" iconSize="14"/></graphic>
+        </Button>
+    </HBox>
+
+    <!-- Now playing label -->
+    <Label text="NOW PLAYING" styleClass="section-header">
+        <VBox.margin><Insets top="12" left="16" bottom="4"/></VBox.margin>
+    </Label>
+
+    <!-- Current song highlight - built by controller -->
+    <VBox fx:id="nowPlayingContainer" spacing="0"/>
+
+    <!-- Next up label -->
+    <Label text="NEXT UP" styleClass="section-header">
+        <VBox.margin><Insets top="12" left="16" bottom="4"/></VBox.margin>
+    </Label>
+
+    <!-- Queue list - scrollable -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" vbarPolicy="AS_NEEDED">
+        <VBox fx:id="queueListContainer" spacing="2">
+            <VBox.margin><Insets top="4" bottom="16" left="8" right="8"/></VBox.margin>
+        </VBox>
+    </ScrollPane>
+
+</VBox>

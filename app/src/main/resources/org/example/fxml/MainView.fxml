@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.controller.MainController"
+            fx:id="mainRoot">
+
+    <!-- ── LEFT: Sidebar ── loaded programmatically by MainController -->
+    <left>
+        <fx:include fx:id="sidebar" source="SidebarView.fxml"/>
+    </left>
+
+    <!-- ── CENTER: Dynamic content area ── -->
+    <center>
+        <StackPane fx:id="contentPane" id="contentArea"/>
+    </center>
+
+    <!-- ── BOTTOM: Control bar ── -->
+    <bottom>
+        <fx:include fx:id="controlBar" source="ControlBarView.fxml"/>
+    </bottom>
+
+</BorderPane>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.controller.ArtistController">
+
+    <!-- Top bar -->
+    <HBox id="topBar" alignment="CENTER_LEFT" spacing="16">
+        <Label text="Artists" styleClass="label title-large"/>
+        <HBox id="searchBox" spacing="8" alignment="CENTER_LEFT">
+            <FontIcon iconLiteral="fas-search" iconSize="14"/>
+            <TextField fx:id="searchField" id="searchField"
+                       promptText="Filter artists…" onKeyReleased="#onSearch"/>
+        </HBox>
+    </HBox>
+
+    <!-- Loading / content -->
+    <StackPane VBox.vgrow="ALWAYS">
+        <VBox fx:id="loadingPane" alignment="CENTER" spacing="16" styleClass="loading-overlay">
+            <ProgressIndicator prefWidth="48" prefHeight="48"/>
+            <Label text="Loading artists…" styleClass="label secondary"/>
+        </VBox>
+
+        <VBox fx:id="emptyPane" alignment="CENTER" spacing="16" styleClass="empty-state" visible="false">
+            <FontIcon iconLiteral="fas-microphone-alt" iconSize="48" styleClass="empty-state-icon"/>
+            <Label text="No Artists Found" styleClass="empty-state-title"/>
+            <Label text="Your library appears to be empty." styleClass="empty-state-subtitle"/>
+        </VBox>
+
+        <ScrollPane fx:id="scrollPane" fitToWidth="true" visible="false" vbarPolicy="AS_NEEDED">
+            <VBox styleClass="content-section" spacing="12">
+                <FlowPane fx:id="artistGrid" styleClass="card-grid" hgap="16" vgap="16"
+                          prefWrapLength="800"/>
+                <VBox.margin><Insets bottom="24"/></VBox.margin>
+            </VBox>
+        </ScrollPane>
+    </StackPane>
+</VBox>

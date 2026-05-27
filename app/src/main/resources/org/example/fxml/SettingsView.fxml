@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ColorPicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.controller.SettingsController">
+
+    <!-- Top bar -->
+    <HBox id="topBar" alignment="CENTER_LEFT">
+        <Label text="Settings" styleClass="label title-large"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" vbarPolicy="AS_NEEDED">
+        <VBox id="settingsContent" spacing="28">
+
+            <!-- ── Appearance Section ── -->
+            <VBox spacing="0">
+                <Label text="Appearance" styleClass="settings-section-title"/>
+                <Separator/>
+
+                <!-- Dark / Light Mode -->
+                <HBox styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Dark Mode" styleClass="settings-label"/>
+                        <Label text="Switch between dark and light interface"
+                               styleClass="settings-sublabel"/>
+                    </VBox>
+                    <Button fx:id="darkModeToggleBtn" onAction="#onToggleDarkMode"
+                            styleClass="outlined">
+                        <graphic><FontIcon fx:id="darkModeIcon" iconLiteral="fas-moon" iconSize="14"/></graphic>
+                    </Button>
+                </HBox>
+
+                <!-- Accent Color -->
+                <VBox spacing="12" styleClass="settings-row">
+                    <Label text="Accent Color" styleClass="settings-label"/>
+                    <Label text="Choose the highlight color used throughout the app"
+                           styleClass="settings-sublabel"/>
+
+                    <!-- Preset swatches -->
+                    <FlowPane fx:id="swatchPane" hgap="10" vgap="10">
+                        <!-- Filled programmatically by SettingsController -->
+                    </FlowPane>
+
+                    <!-- Custom color picker -->
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Custom color:" styleClass="settings-label"/>
+                        <ColorPicker fx:id="customColorPicker" onAction="#onCustomColor"
+                                     prefWidth="120"/>
+                        <Button text="Apply" onAction="#onApplyCustomColor"
+                                styleClass="outlined"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- ── Connection Section ── -->
+            <VBox spacing="0">
+                <Label text="Connection" styleClass="settings-section-title"/>
+                <Separator/>
+
+                <HBox styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label fx:id="serverInfoLabel" text="Server: —" styleClass="settings-label"/>
+                        <Label fx:id="userInfoLabel"   text="User: —"   styleClass="settings-sublabel"/>
+                    </VBox>
+                    <Button text="Log Out" styleClass="outlined" onAction="#onLogout"/>
+                </HBox>
+            </VBox>
+
+            <!-- ── About Section ── -->
+            <VBox spacing="0">
+                <Label text="About" styleClass="settings-section-title"/>
+                <Separator/>
+                <HBox styleClass="settings-row" alignment="CENTER_LEFT" spacing="16">
+                    <VBox spacing="4">
+                        <Label text="SonicFX" styleClass="settings-label"/>
+                        <Label text="A Spotify-inspired Navidrome client built with JavaFX 21"
+                               styleClass="settings-sublabel"/>
+                        <Label text="Subsonic API v1.16.1 • MaterialFX 11.17.0 • Ikonli 12.4.0"
+                               styleClass="label muted"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <VBox.margin><Insets bottom="32"/></VBox.margin>
+        </VBox>
+    </ScrollPane>
+
+</VBox>

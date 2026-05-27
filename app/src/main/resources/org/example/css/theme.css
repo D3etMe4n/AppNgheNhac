@@ -1,0 +1,406 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   theme.css  —  SonicFX Global Design System
+   All color variables are defined as JavaFX "looked-up colors" on .root.
+   Toggling CSS classes on the root switches between Dark ↔ Light and
+   between different accent colors without touching Java code.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── DARK MODE (default) ─────────────────────────────────────────────── */
+.root {
+    /* Backgrounds */
+    -fx-bg-main:        #121212;   /* Primary canvas / window background     */
+    -fx-bg-elevated:    #1e1e1e;   /* Cards, dialogs, elevated panels        */
+    -fx-bg-highlight:   #282828;   /* Hover states, list selections          */
+    -fx-bg-sidebar:     #0a0a0a;   /* Left sidebar                           */
+    -fx-bg-control-bar: #181818;   /* Bottom playback control bar            */
+    -fx-bg-input:       #2a2a2a;   /* Text field backgrounds                 */
+    -fx-bg-card:        #1a1a1a;   /* Album / artist card background         */
+    -fx-bg-card-hover:  #252525;   /* Card hover state                       */
+    -fx-bg-top-bar:     #121212;   /* Top navigation bar                     */
+
+    /* ── Default accent: Boston Clay ─────────────────────────────────── */
+    -fx-accent-color:   #B8422E;
+    -fx-accent-hover:   #d04d36;
+    -fx-accent-active:  #9c3827;
+    -fx-accent-dim:     #3d1610;   /* Muted accent for subtle backgrounds    */
+
+    /* Text */
+    -fx-text-primary:   #ffffff;
+    -fx-text-secondary: #b3b3b3;
+    -fx-text-muted:     #6b6b6b;
+    -fx-text-on-accent: #ffffff;   /* Text placed on accent-colored surfaces */
+
+    /* Borders / Dividers */
+    -fx-border-subtle:  #1f1f1f;
+    -fx-border-default: #333333;
+    -fx-border-strong:  #4a4a4a;
+
+    /* Semantic colors */
+    -fx-success:        #1db954;
+    -fx-warning:        #f59b23;
+    -fx-error:          #e5534b;
+
+    /* Shadows (used in -fx-effect via CSS) */
+    -fx-shadow-color:   rgba(0, 0, 0, 0.5);
+
+    /* Font */
+    -fx-font-family: "Segoe UI", "Inter", "SF Pro Text", "Helvetica Neue", sans-serif;
+    -fx-font-size:   14px;
+}
+
+/* ─── LIGHT MODE ──────────────────────────────────────────────────────── */
+.root.light-mode {
+    -fx-bg-main:        #f0f0f0;
+    -fx-bg-elevated:    #ffffff;
+    -fx-bg-highlight:   #e8e8e8;
+    -fx-bg-sidebar:     #f7f7f7;
+    -fx-bg-control-bar: #ffffff;
+    -fx-bg-input:       #f2f2f2;
+    -fx-bg-card:        #ffffff;
+    -fx-bg-card-hover:  #f5f5f5;
+    -fx-bg-top-bar:     #ffffff;
+
+    /* Accent stays the same; only bg/text changes */
+    -fx-accent-dim:     #f2deda;
+
+    -fx-text-primary:   #121212;
+    -fx-text-secondary: #535353;
+    -fx-text-muted:     #9a9a9a;
+    -fx-text-on-accent: #ffffff;
+
+    -fx-border-subtle:  #e8e8e8;
+    -fx-border-default: #cccccc;
+    -fx-border-strong:  #aaaaaa;
+
+    -fx-shadow-color:   rgba(0, 0, 0, 0.12);
+}
+
+/* ─── PRESET ACCENT OVERRIDES ─────────────────────────────────────────── */
+/* Each class is toggled by ThemeManager.setAccent(AccentColor)           */
+
+.root.theme-boston-clay {
+    -fx-accent-color:  #B8422E;
+    -fx-accent-hover:  #d04d36;
+    -fx-accent-active: #9c3827;
+    -fx-accent-dim:    #3d1610;
+}
+.root.light-mode.theme-boston-clay {
+    -fx-accent-dim: #f7e0db;
+}
+
+.root.theme-spotify-green {
+    -fx-accent-color:  #1DB954;
+    -fx-accent-hover:  #1ed760;
+    -fx-accent-active: #18a349;
+    -fx-accent-dim:    #0c3d1d;
+}
+.root.light-mode.theme-spotify-green {
+    -fx-accent-dim: #d5f5e3;
+}
+
+.root.theme-ocean-blue {
+    -fx-accent-color:  #0ea5e9;
+    -fx-accent-hover:  #38bdf8;
+    -fx-accent-active: #0284c7;
+    -fx-accent-dim:    #063654;
+}
+.root.light-mode.theme-ocean-blue {
+    -fx-accent-dim: #e0f2fe;
+}
+
+.root.theme-violet {
+    -fx-accent-color:  #8b5cf6;
+    -fx-accent-hover:  #a78bfa;
+    -fx-accent-active: #7c3aed;
+    -fx-accent-dim:    #2e1a5e;
+}
+.root.light-mode.theme-violet {
+    -fx-accent-dim: #ede9fe;
+}
+
+.root.theme-rose {
+    -fx-accent-color:  #f43f5e;
+    -fx-accent-hover:  #fb7185;
+    -fx-accent-active: #e11d48;
+    -fx-accent-dim:    #4c0519;
+}
+.root.light-mode.theme-rose {
+    -fx-accent-dim: #ffe4e6;
+}
+
+.root.theme-amber {
+    -fx-accent-color:  #f59e0b;
+    -fx-accent-hover:  #fbbf24;
+    -fx-accent-active: #d97706;
+    -fx-accent-dim:    #451a03;
+}
+.root.light-mode.theme-amber {
+    -fx-accent-dim: #fef3c7;
+}
+
+/* ─── GLOBAL COMPONENT STYLES ─────────────────────────────────────────── */
+
+/* Root window */
+.root {
+    -fx-background-color: -fx-bg-main;
+}
+
+/* Standard Labels */
+.label {
+    -fx-text-fill: -fx-text-primary;
+}
+
+.label.secondary {
+    -fx-text-fill: -fx-text-secondary;
+    -fx-font-size: 12px;
+}
+
+.label.muted {
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 11px;
+}
+
+.label.title-large {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-primary;
+}
+
+.label.title-medium {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-primary;
+}
+
+.label.section-header {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-muted;
+    -fx-letter-spacing: 1px;
+}
+
+/* Scroll panes */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+.scroll-bar:horizontal, .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-opacity: 0;
+}
+.scroll-bar:hover {
+    -fx-opacity: 1;
+}
+.scroll-bar .thumb {
+    -fx-background-color: -fx-border-strong;
+    -fx-background-radius: 4px;
+}
+.scroll-bar .thumb:hover {
+    -fx-background-color: -fx-text-muted;
+}
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-opacity: 0;
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+}
+
+/* Separators */
+.separator .line {
+    -fx-border-color: -fx-border-subtle;
+    -fx-border-width: 1px 0 0 0;
+}
+
+/* Context Menus */
+.context-menu {
+    -fx-background-color: -fx-bg-elevated;
+    -fx-border-color: -fx-border-default;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 4px 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 16, 0, 0, 4);
+}
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-primary;
+    -fx-padding: 8px 16px;
+}
+.menu-item:focused, .menu-item:hover {
+    -fx-background-color: -fx-bg-highlight;
+}
+
+/* Standard Buttons */
+.button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-primary;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-background-radius: 4px;
+}
+
+/* Accent filled button */
+.button.accent {
+    -fx-background-color: -fx-accent-color;
+    -fx-text-fill: -fx-text-on-accent;
+    -fx-font-weight: bold;
+    -fx-background-radius: 24px;
+    -fx-padding: 10px 32px;
+}
+.button.accent:hover {
+    -fx-background-color: -fx-accent-hover;
+}
+.button.accent:pressed {
+    -fx-background-color: -fx-accent-active;
+}
+
+/* Icon-only button */
+.button.icon-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 50%;
+    -fx-padding: 6px;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-cursor: hand;
+}
+.button.icon-btn:hover {
+    -fx-background-color: -fx-bg-highlight;
+}
+
+/* Text field */
+.text-field {
+    -fx-background-color: -fx-bg-input;
+    -fx-text-fill: -fx-text-primary;
+    -fx-prompt-text-fill: -fx-text-muted;
+    -fx-border-color: -fx-border-default;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 14px;
+}
+.text-field:focused {
+    -fx-border-color: -fx-accent-color;
+}
+
+/* Password field */
+.password-field {
+    -fx-background-color: -fx-bg-input;
+    -fx-text-fill: -fx-text-primary;
+    -fx-prompt-text-fill: -fx-text-muted;
+    -fx-border-color: -fx-border-default;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 14px;
+}
+.password-field:focused {
+    -fx-border-color: -fx-accent-color;
+}
+
+/* Slider — base style (seek + volume) */
+.slider .track {
+    -fx-background-color: -fx-border-default;
+    -fx-pref-height: 4px;
+    -fx-background-radius: 2px;
+}
+.slider .thumb {
+    -fx-background-color: -fx-text-primary;
+    -fx-background-radius: 50%;
+    -fx-pref-width: 12px;
+    -fx-pref-height: 12px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 4, 0, 0, 1);
+}
+.slider .thumb:hover {
+    -fx-background-color: -fx-accent-color;
+    -fx-scale-x: 1.3;
+    -fx-scale-y: 1.3;
+}
+.slider .colored-track {
+    -fx-background-color: -fx-accent-color;
+    -fx-background-radius: 2px;
+}
+
+/* List view */
+.list-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-primary;
+    -fx-padding: 6px 8px;
+}
+.list-cell:hover {
+    -fx-background-color: -fx-bg-highlight;
+    -fx-background-radius: 6px;
+}
+.list-cell:selected {
+    -fx-background-color: -fx-accent-dim;
+    -fx-background-radius: 6px;
+}
+
+/* Table view */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.table-row-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-primary;
+    -fx-table-cell-border-color: transparent;
+}
+.table-row-cell:hover {
+    -fx-background-color: -fx-bg-highlight;
+}
+.table-row-cell:selected {
+    -fx-background-color: -fx-accent-dim;
+}
+.table-column-header {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent transparent -fx-border-subtle transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+.table-column-header-background {
+    -fx-background-color: transparent;
+}
+
+/* Toggle button (play mode) */
+.toggle-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-muted;
+    -fx-background-radius: 4px;
+    -fx-cursor: hand;
+}
+.toggle-button:selected {
+    -fx-text-fill: -fx-accent-color;
+}
+.toggle-button:hover {
+    -fx-text-fill: -fx-text-primary;
+}
+
+/* Tooltip */
+.tooltip {
+    -fx-background-color: -fx-bg-elevated;
+    -fx-text-fill: -fx-text-primary;
+    -fx-border-color: -fx-border-default;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-font-size: 12px;
+    -fx-padding: 6px 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 8, 0, 0, 2);
+}
+
+/* Hyperlinks */
+.hyperlink {
+    -fx-text-fill: -fx-text-secondary;
+    -fx-underline: false;
+    -fx-cursor: hand;
+}
+.hyperlink:hover {
+    -fx-text-fill: -fx-text-primary;
+}

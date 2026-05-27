@@ -1,0 +1,445 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   content.css  —  Main Content Area (Home, Albums, Artists, Playlists, etc.)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Main content pane ────────────────────────────────────────────────── */
+#contentArea {
+    -fx-background-color: -fx-bg-main;
+}
+
+/* Top bar within content area */
+#topBar {
+    -fx-background-color: -fx-bg-top-bar;
+    -fx-padding: 16px 24px;
+    -fx-alignment: center-left;
+    -fx-spacing: 12;
+    -fx-min-height: 64px;
+    -fx-max-height: 64px;
+}
+
+/* Navigation back/forward arrows */
+.nav-arrow-btn {
+    -fx-background-color: rgba(0,0,0,0.4);
+    -fx-background-radius: 50%;
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+    -fx-cursor: hand;
+}
+.nav-arrow-btn .font-icon {
+    -fx-icon-color: -fx-text-primary;
+    -fx-icon-size: 14;
+}
+.nav-arrow-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.15);
+}
+
+/* Search bar in top bar */
+#searchBox {
+    -fx-background-color: -fx-bg-input;
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+    -fx-padding: 8px 16px;
+    -fx-spacing: 8;
+    -fx-alignment: center-left;
+    -fx-pref-width: 300px;
+    -fx-max-width: 340px;
+}
+#searchBox .font-icon {
+    -fx-icon-color: -fx-text-muted;
+}
+#searchField {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -fx-text-primary;
+    -fx-prompt-text-fill: -fx-text-muted;
+    -fx-font-size: 13px;
+    -fx-pref-width: 240px;
+}
+
+/* Scrollable content body */
+#scrollableBody {
+    -fx-background-color: -fx-bg-main;
+    -fx-padding: 0;
+}
+
+/* ─── Section containers ────────────────────────────────────────────────── */
+.content-section {
+    -fx-padding: 24px 24px 0 24px;
+    -fx-spacing: 16;
+}
+
+.section-title-row {
+    -fx-alignment: center-left;
+    -fx-spacing: 0;
+}
+
+.show-all-link {
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.show-all-link:hover {
+    -fx-text-fill: -fx-text-primary;
+}
+
+/* ─── Card Grid ─────────────────────────────────────────────────────────── */
+.card-grid {
+    -fx-padding: 0;
+    -fx-hgap: 16;
+    -fx-vgap: 16;
+}
+
+/* Album / Artist Card */
+.media-card {
+    -fx-background-color: -fx-bg-card;
+    -fx-background-radius: 8px;
+    -fx-padding: 16px;
+    -fx-spacing: 10;
+    -fx-pref-width: 175px;
+    -fx-max-width: 175px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 8, 0, 0, 2);
+}
+.media-card:hover {
+    -fx-background-color: -fx-bg-card-hover;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 16, 0, 0, 4);
+    -fx-translate-y: -2;
+}
+
+.media-card-image {
+    -fx-background-radius: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 8, 0, 0, 4);
+}
+
+/* Artist card — circular image */
+.media-card.artist-card .media-card-image {
+    -fx-background-radius: 50%;
+}
+
+.media-card-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-primary;
+    -fx-wrap-text: true;
+    -fx-max-width: 143px;
+}
+
+.media-card-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: -fx-text-secondary;
+    -fx-wrap-text: true;
+    -fx-max-width: 143px;
+}
+
+/* Play button overlay on cards (appears on hover) */
+.card-play-btn {
+    -fx-background-color: -fx-accent-color;
+    -fx-background-radius: 50%;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-width: 40px;
+    -fx-pref-height: 40px;
+    -fx-cursor: hand;
+    -fx-opacity: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 8, 0, 0, 2);
+    -fx-translate-y: 4;
+    -fx-transition: all 0.2s;
+}
+.media-card:hover .card-play-btn {
+    -fx-opacity: 1;
+    -fx-translate-y: 0;
+}
+.card-play-btn .font-icon {
+    -fx-icon-color: white;
+    -fx-icon-size: 18;
+}
+
+/* ─── Song Table (used in Playlist / Album / Favorites views) ─────────── */
+.song-table-container {
+    -fx-padding: 0 24px 24px 24px;
+}
+
+#songTable {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-table-cell-border-color: transparent;
+}
+
+.song-row {
+    -fx-padding: 4px 16px;
+    -fx-pref-height: 56px;
+    -fx-alignment: center-left;
+    -fx-spacing: 12;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+.song-row:hover {
+    -fx-background-color: -fx-bg-highlight;
+}
+.song-row.playing {
+    -fx-background-color: -fx-accent-dim;
+}
+
+.song-index-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: -fx-text-muted;
+    -fx-min-width: 24px;
+    -fx-alignment: center;
+}
+.song-row.playing .song-index-label {
+    -fx-text-fill: -fx-accent-color;
+}
+
+.song-cover-small {
+    -fx-background-radius: 4px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 0, 1);
+}
+
+.song-title-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-text-fill: -fx-text-primary;
+}
+.song-row.playing .song-title-label {
+    -fx-text-fill: -fx-accent-color;
+}
+
+.song-artist-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -fx-text-secondary;
+}
+
+.song-duration-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -fx-text-muted;
+    -fx-alignment: center-right;
+}
+
+/* Star icon on song row */
+.song-star-btn {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+    -fx-opacity: 0;
+}
+.song-row:hover .song-star-btn {
+    -fx-opacity: 1;
+}
+.song-star-btn.starred {
+    -fx-opacity: 1;
+}
+.song-star-btn .font-icon {
+    -fx-icon-color: -fx-text-muted;
+    -fx-icon-size: 14;
+}
+.song-star-btn.starred .font-icon {
+    -fx-icon-color: -fx-accent-color;
+}
+
+/* ─── Hero banner (Playlist / Artist top section) ─────────────────────── */
+.hero-banner {
+    -fx-padding: 24px 24px 16px 24px;
+    -fx-spacing: 24;
+    -fx-alignment: bottom-left;
+    -fx-min-height: 220px;
+    -fx-background-color: linear-gradient(to bottom, -fx-accent-dim, -fx-bg-main);
+}
+
+.hero-cover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 24, 0, 0, 8);
+}
+
+.hero-type-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-primary;
+    -fx-letter-spacing: 1px;
+}
+
+.hero-title {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-primary;
+}
+
+.hero-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: -fx-text-secondary;
+}
+
+/* ─── Action bar (below hero: Play, Shuffle, ...) ─────────────────────── */
+.action-bar {
+    -fx-padding: 16px 24px;
+    -fx-spacing: 12;
+    -fx-alignment: center-left;
+}
+
+.action-bar-play-btn {
+    -fx-background-color: -fx-accent-color;
+    -fx-text-fill: -fx-text-on-accent;
+    -fx-font-weight: bold;
+    -fx-background-radius: 24px;
+    -fx-padding: 12px 32px;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+.action-bar-play-btn:hover {
+    -fx-background-color: -fx-accent-hover;
+    -fx-effect: dropshadow(gaussian, -fx-accent-color, 12, 0.2, 0, 0);
+}
+
+.action-bar-icon-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 50%;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-cursor: hand;
+    -fx-padding: 4;
+}
+.action-bar-icon-btn .font-icon {
+    -fx-icon-color: -fx-text-secondary;
+    -fx-icon-size: 22;
+}
+.action-bar-icon-btn:hover .font-icon {
+    -fx-icon-color: -fx-text-primary;
+}
+
+/* ─── Queue Panel ─────────────────────────────────────────────────────── */
+#queuePanel {
+    -fx-background-color: -fx-bg-elevated;
+    -fx-pref-width: 280px;
+    -fx-min-width: 240px;
+    -fx-max-width: 320px;
+    -fx-border-color: transparent transparent transparent -fx-border-subtle;
+    -fx-border-width: 0 0 0 1px;
+}
+
+#queueHeader {
+    -fx-padding: 20px 16px 12px 16px;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-primary;
+    -fx-border-color: transparent transparent -fx-border-subtle transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.queue-item {
+    -fx-padding: 8px 12px;
+    -fx-spacing: 10;
+    -fx-alignment: center-left;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+.queue-item:hover {
+    -fx-background-color: -fx-bg-highlight;
+}
+.queue-item.current {
+    -fx-background-color: -fx-accent-dim;
+}
+.queue-item-title {
+    -fx-font-size: 13px;
+    -fx-text-fill: -fx-text-primary;
+}
+.queue-item.current .queue-item-title {
+    -fx-text-fill: -fx-accent-color;
+    -fx-font-weight: bold;
+}
+.queue-item-artist {
+    -fx-font-size: 11px;
+    -fx-text-fill: -fx-text-muted;
+}
+
+/* ─── Settings View ────────────────────────────────────────────────────── */
+#settingsContent {
+    -fx-padding: 32px;
+    -fx-spacing: 28;
+}
+
+.settings-section-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-primary;
+    -fx-padding: 0 0 16px 0;
+}
+
+.settings-row {
+    -fx-spacing: 16;
+    -fx-alignment: center-left;
+    -fx-padding: 16px 0;
+    -fx-border-color: transparent transparent -fx-border-subtle transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.settings-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: -fx-text-primary;
+}
+
+.settings-sublabel {
+    -fx-font-size: 12px;
+    -fx-text-fill: -fx-text-muted;
+}
+
+/* Accent color swatch buttons */
+.accent-swatch {
+    -fx-background-radius: 50%;
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+    -fx-pref-width: 32px;
+    -fx-pref-height: 32px;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-radius: 50%;
+    -fx-border-width: 2px;
+}
+.accent-swatch:hover {
+    -fx-border-color: -fx-text-primary;
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+.accent-swatch.selected {
+    -fx-border-color: -fx-text-primary;
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+}
+
+/* ─── Empty state ──────────────────────────────────────────────────────── */
+.empty-state {
+    -fx-alignment: center;
+    -fx-spacing: 16;
+    -fx-padding: 48px;
+}
+.empty-state-icon {
+    -fx-icon-color: -fx-text-muted;
+    -fx-icon-size: 48;
+    -fx-opacity: 0.5;
+}
+.empty-state-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-primary;
+}
+.empty-state-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: -fx-text-secondary;
+    -fx-text-alignment: center;
+    -fx-wrap-text: true;
+    -fx-max-width: 340px;
+}
+
+/* ─── Loading spinner container ─────────────────────────────────────────── */
+.loading-overlay {
+    -fx-alignment: center;
+    -fx-spacing: 16;
+}
+
+/* Light mode overrides */
+.root.light-mode #queuePanel {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, -2, 0);
+}
+.root.light-mode .media-card {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);
+}
+.root.light-mode .media-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 16, 0, 0, 4);
+}

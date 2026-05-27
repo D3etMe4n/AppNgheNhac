@@ -1,0 +1,214 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   materialfx-overrides.css
+   Overrides MaterialFX default styles to use our theme.css variables.
+   Load AFTER MaterialFX's own stylesheet.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── MFXButton ────────────────────────────────────────────────────────── */
+.mfx-button {
+    -fx-background-color: -fx-bg-elevated;
+    -fx-text-fill: -fx-text-primary;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+    -mfx-ripple-color: rgba(255, 255, 255, 0.15);
+}
+.mfx-button:hover {
+    -fx-background-color: -fx-bg-highlight;
+}
+
+/* Filled accent variant — add style class "accent" to MFXButton */
+.mfx-button.accent {
+    -fx-background-color: -fx-accent-color;
+    -fx-text-fill: -fx-text-on-accent;
+    -fx-background-radius: 24px;
+    -fx-font-weight: bold;
+    -mfx-ripple-color: rgba(255, 255, 255, 0.25);
+}
+.mfx-button.accent:hover {
+    -fx-background-color: -fx-accent-hover;
+}
+.mfx-button.accent:pressed {
+    -fx-background-color: -fx-accent-active;
+}
+
+/* Outlined variant */
+.mfx-button.outlined {
+    -fx-background-color: transparent;
+    -fx-border-color: -fx-border-default;
+    -fx-border-radius: 6px;
+    -fx-text-fill: -fx-text-primary;
+}
+.mfx-button.outlined:hover {
+    -fx-border-color: -fx-text-secondary;
+    -fx-background-color: -fx-bg-highlight;
+}
+
+/* Icon-only transparent button */
+.mfx-button.icon-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 50%;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-pref-width: 36px;
+    -fx-pref-height: 36px;
+    -mfx-ripple-color: rgba(255, 255, 255, 0.1);
+}
+.mfx-button.icon-btn:hover {
+    -fx-background-color: -fx-bg-highlight;
+}
+
+/* Large playback button */
+.mfx-button.play-btn {
+    -fx-background-color: -fx-text-primary;
+    -fx-background-radius: 50%;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-width: 40px;
+    -fx-pref-height: 40px;
+    -mfx-ripple-color: rgba(0, 0, 0, 0.2);
+}
+.mfx-button.play-btn:hover {
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-background-color: -fx-accent-hover;
+}
+
+/* ─── MFXTextField ─────────────────────────────────────────────────────── */
+.mfx-text-field {
+    -fx-background-color: -fx-bg-input;
+    -fx-text-fill: -fx-text-primary;
+    -fx-prompt-text-fill: -fx-text-muted;
+    -fx-border-color: -fx-border-default;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+.mfx-text-field:focused {
+    -fx-border-color: -fx-accent-color;
+}
+/* Floating label (MFX label that rises above the field) */
+.mfx-text-field .mfx-label {
+    -fx-text-fill: -fx-text-muted;
+}
+.mfx-text-field:focused .mfx-label {
+    -fx-text-fill: -fx-accent-color;
+}
+/* The underline / border line used by MFX */
+.mfx-text-field .unfocused-line {
+    -fx-stroke: -fx-border-default;
+}
+.mfx-text-field .focused-line {
+    -fx-stroke: -fx-accent-color;
+}
+
+/* ─── MFXPasswordField ─────────────────────────────────────────────────── */
+.mfx-password-field {
+    -fx-background-color: -fx-bg-input;
+    -fx-text-fill: -fx-text-primary;
+    -fx-prompt-text-fill: -fx-text-muted;
+    -fx-border-color: -fx-border-default;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+.mfx-password-field:focused {
+    -fx-border-color: -fx-accent-color;
+}
+.mfx-password-field .unfocused-line { -fx-stroke: -fx-border-default; }
+.mfx-password-field .focused-line   { -fx-stroke: -fx-accent-color; }
+
+/* ─── MFXSlider ────────────────────────────────────────────────────────── */
+.mfx-slider {
+    -mfx-thumb-color:         -fx-text-primary;
+    -mfx-track-color:         -fx-border-default;
+    -mfx-track-color2:        -fx-accent-color;   /* filled/played portion */
+}
+.mfx-slider .track {
+    -fx-background-color: -fx-border-default;
+    -fx-background-radius: 2px;
+    -fx-pref-height: 4px;
+}
+.mfx-slider .bar {
+    -fx-background-color: -fx-accent-color;
+    -fx-background-radius: 2px;
+}
+.mfx-slider .thumb {
+    -fx-background-color: -fx-text-primary;
+    -fx-pref-width: 12px;
+    -fx-pref-height: 12px;
+    -fx-background-radius: 50%;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 4, 0, 0, 1);
+    -fx-cursor: hand;
+}
+.mfx-slider .thumb:hover {
+    -fx-scale-x: 1.3;
+    -fx-scale-y: 1.3;
+    -fx-background-color: -fx-accent-color;
+}
+
+/* ─── MFXToggleButton ──────────────────────────────────────────────────── */
+.mfx-toggle-button {
+    -mfx-main:       -fx-border-default;   /* track color (OFF)  */
+    -mfx-secondary:  -fx-accent-color;     /* track color (ON)   */
+    -mfx-toggle-color: -fx-text-primary;   /* thumb color        */
+}
+
+/* ─── MFXScrollPane ────────────────────────────────────────────────────── */
+.mfx-scroll-pane {
+    -fx-background-color: transparent;
+}
+.mfx-scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ─── MFXListView ──────────────────────────────────────────────────────── */
+.mfx-list-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.mfx-list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-primary;
+}
+.mfx-list-cell:hover {
+    -fx-background-color: -fx-bg-highlight;
+}
+.mfx-list-cell:selected {
+    -fx-background-color: -fx-accent-dim;
+}
+
+/* ─── MFXComboBox ──────────────────────────────────────────────────────── */
+.mfx-combo-box {
+    -fx-background-color: -fx-bg-input;
+    -fx-text-fill: -fx-text-primary;
+    -fx-border-color: -fx-border-default;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+.mfx-combo-box:focused {
+    -fx-border-color: -fx-accent-color;
+}
+.mfx-combo-box .combo-popup {
+    -fx-background-color: -fx-bg-elevated;
+    -fx-border-color: -fx-border-default;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 12, 0, 0, 4);
+}
+
+/* ─── MFXProgressSpinner ───────────────────────────────────────────────── */
+.mfx-progress-spinner {
+    -mfx-color: -fx-accent-color;
+}
+
+/* ─── FontIcon (Ikonli) ────────────────────────────────────────────────── */
+.font-icon {
+    -fx-icon-color: -fx-text-secondary;
+}
+.font-icon.icon-accent {
+    -fx-icon-color: -fx-accent-color;
+}
+.font-icon.icon-primary {
+    -fx-icon-color: -fx-text-primary;
+}
+.font-icon.icon-muted {
+    -fx-icon-color: -fx-text-muted;
+}

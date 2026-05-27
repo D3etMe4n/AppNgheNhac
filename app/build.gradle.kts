@@ -18,20 +18,27 @@ repositories {
 }
 
 javafx {
-    version = "21" 
-    modules("javafx.controls", "javafx.fxml", "javafx.media")
+    version = "21"
+    modules("javafx.controls", "javafx.fxml", "javafx.media", "javafx.swing")
 }
 
 dependencies {
     // Use JUnit Jupiter for testing.
     testImplementation(libs.junit.jupiter)
-
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
-    // This dependency is used by the application.
+    // Core utilities
     implementation(libs.guava)
 
+    // JSON parsing
     implementation("com.fasterxml.jackson.core:jackson-databind:2.17.1")
+
+    // MaterialFX — Modern UI components (ripple buttons, sliders, toggle switches...)
+    implementation("io.github.palexdev:materialfx:11.17.0")
+
+    // Ikonli — Vector icon fonts (FontAwesome 5)
+    implementation("org.kordamp.ikonli:ikonli-javafx:12.4.0")
+    implementation("org.kordamp.ikonli:ikonli-fontawesome5-pack:12.4.0")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.

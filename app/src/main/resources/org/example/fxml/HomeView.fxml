@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="org.example.controller.HomeController">
+
+    <!-- Loading overlay -->
+    <VBox fx:id="loadingPane" alignment="CENTER" spacing="16" styleClass="loading-overlay">
+        <ProgressIndicator prefWidth="48" prefHeight="48"/>
+        <Label text="Loading…" styleClass="label secondary"/>
+    </VBox>
+
+    <!-- Content -->
+    <ScrollPane fx:id="scrollPane" fitToWidth="true" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER"
+                visible="false">
+        <VBox spacing="0">
+
+            <!-- Recent Albums section -->
+            <VBox styleClass="content-section" spacing="12">
+                <Label text="Recently Added" styleClass="label title-medium"/>
+                <FlowPane fx:id="recentGrid" styleClass="card-grid" hgap="16" vgap="16"/>
+            </VBox>
+
+            <!-- Random Songs section -->
+            <VBox styleClass="content-section" spacing="12">
+                <Label text="Made For You" styleClass="label title-medium"/>
+                <FlowPane fx:id="randomGrid" styleClass="card-grid" hgap="16" vgap="16"/>
+            </VBox>
+
+            <VBox.margin><Insets bottom="24"/></VBox.margin>
+        </VBox>
+    </ScrollPane>
+
+</StackPane>

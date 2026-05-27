@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox id="sidebar"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.controller.SidebarController">
+
+    <!-- ── Logo / App Name ── -->
+    <HBox id="sidebarHeader" alignment="CENTER_LEFT" spacing="10">
+        <FontIcon id="sidebarLogo" iconLiteral="fas-headphones-alt" iconSize="24"/>
+        <Label id="sidebarAppName" text="SonicFX"/>
+    </HBox>
+
+    <!-- ── Navigation ── -->
+    <VBox id="navSection" spacing="2">
+        <Button fx:id="homeBtn" text="Home" styleClass="nav-item" onAction="#onHome" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-home" iconSize="16"/></graphic>
+        </Button>
+        <Button fx:id="searchBtn" text="Search" styleClass="nav-item" onAction="#onSearch" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-search" iconSize="16"/></graphic>
+        </Button>
+        <Button fx:id="albumsBtn" text="Albums" styleClass="nav-item" onAction="#onAlbums" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-compact-disc" iconSize="16"/></graphic>
+        </Button>
+        <Button fx:id="artistsBtn" text="Artists" styleClass="nav-item" onAction="#onArtists" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-microphone-alt" iconSize="16"/></graphic>
+        </Button>
+        <Button fx:id="favoritesBtn" text="Liked Songs" styleClass="nav-item" onAction="#onFavorites" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-heart" iconSize="16"/></graphic>
+        </Button>
+    </VBox>
+
+    <!-- ── Separator ── -->
+    <Separator>
+        <VBox.margin><Insets top="8" bottom="0" left="16" right="16"/></VBox.margin>
+    </Separator>
+
+    <!-- ── Library Section ── -->
+    <VBox id="librarySection" spacing="0" VBox.vgrow="ALWAYS">
+        <HBox id="libraryHeader" alignment="CENTER_LEFT">
+            <Label id="libraryTitle" text="YOUR LIBRARY" HBox.hgrow="ALWAYS"/>
+            <Button id="newPlaylistBtn" text="+" onAction="#onNewPlaylist"
+                    styleClass="icon-btn"/>
+        </HBox>
+
+        <!-- Playlist list — grows to fill remaining space -->
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" hbarPolicy="NEVER">
+            <ListView fx:id="playlistListView" id="playlistList" VBox.vgrow="ALWAYS"/>
+        </ScrollPane>
+    </VBox>
+
+    <!-- ── Footer: Settings + User info ── -->
+    <VBox id="sidebarFooter" spacing="4">
+        <Separator>
+            <VBox.margin><Insets bottom="4"/></VBox.margin>
+        </Separator>
+
+        <Button fx:id="settingsNavBtn" text="Settings" styleClass="nav-item" onAction="#onSettings" maxWidth="Infinity">
+            <graphic><FontIcon iconLiteral="fas-cog" iconSize="16"/></graphic>
+        </Button>
+
+        <HBox id="userInfoBox" spacing="8" alignment="CENTER_LEFT">
+            <Label id="userAvatar" fx:id="userAvatarLabel" text="U"/>
+            <VBox spacing="2">
+                <Label fx:id="usernameLabel" id="usernameLabel" text="User"/>
+                <Label fx:id="serverLabel" id="serverLabel" text="localhost"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button styleClass="icon-btn" onAction="#onLogout">
+                <graphic><FontIcon iconLiteral="fas-sign-out-alt" iconSize="14"/></graphic>
+            </Button>
+        </HBox>
+    </VBox>
+
+</VBox>
