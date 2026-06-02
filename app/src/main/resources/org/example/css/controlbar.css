@@ -3,10 +3,21 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 /* Main container */
-#controlBar {
+/* #controlBar {
     -fx-background-color: -fx-bg-control-bar;
     -fx-border-color: -fx-border-subtle transparent transparent transparent;
     -fx-border-width: 1px 0 0 0;
+    -fx-min-height: 90px;
+    -fx-pref-height: 90px;
+    -fx-max-height: 90px;
+    -fx-padding: 0 16px;
+    -fx-alignment: center;
+} */
+
+#controlBar {
+    -fx-background-color: -fx-accent-color;
+    -fx-border-color: transparent transparent transparent transparent;
+    -fx-border-width: 0;
     -fx-min-height: 90px;
     -fx-pref-height: 90px;
     -fx-max-height: 90px;
@@ -124,7 +135,7 @@
 }
 
 /* Play / Pause main button */
-#playPauseBtn {
+/* #playPauseBtn {
     -fx-background-color: white;
     -fx-background-radius: 50%;
     -fx-min-width: 36px;
@@ -143,7 +154,29 @@
     -fx-scale-x: 1.06;
     -fx-scale-y: 1.06;
     -fx-background-color: #e8e8e8;
+} */
+
+#playPauseBtn {
+    -fx-background-color: #aaaaaa; /* fixed color */
+    -fx-background-radius: 4px;    /* remove full circle */
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-pref-width: 36px;
+    -fx-pref-height: 36px;
+    -fx-cursor: hand;
+    -fx-padding: 0;
+    -fx-margin: 0 4px;
 }
+#playPauseBtn .font-icon {
+    -fx-icon-color: white; /* fixed icon color */
+    -fx-icon-size: 16;
+}
+#playPauseBtn:hover {
+    -fx-scale-x: 1.06;
+    -fx-scale-y: 1.06;
+    -fx-background-color: #2a2a2a; /* fixed hover color */
+}
+
 #playPauseBtn:pressed {
     -fx-scale-x: 0.97;
     -fx-scale-y: 0.97;
@@ -251,7 +284,7 @@
 .root.light-mode #controlBar {
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, -2);
 }
-.root.light-mode #playPauseBtn {
+/* .root.light-mode #playPauseBtn {
     -fx-background-color: #121212;
 }
 .root.light-mode #playPauseBtn .font-icon {
@@ -259,7 +292,7 @@
 }
 .root.light-mode #playPauseBtn:hover {
     -fx-background-color: #2a2a2a;
-}
+} */
 
 /* Prev/Next icon visibility in dark mode */
 #prevBtn .font-icon, #nextBtn .font-icon {
