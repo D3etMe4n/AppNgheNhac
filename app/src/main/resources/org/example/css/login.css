@@ -5,6 +5,10 @@
 /* Full-screen container with dark gradient background */
 #loginRoot {
     -fx-background-color: linear-gradient(to bottom right, #0a0a0a, #1a1a1a);
+    -fx-pref-width: infinity;
+    -fx-pref-height: infinity;
+    -fx-min-width: 0;
+    -fx-min-height: 0;
 }
 
 /* Centered card */
@@ -109,4 +113,39 @@
 }
 .root.light-mode #loginCard {
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 24, 0, 0, 4);
+}
+
+/* ─── ColorPicker dark mode fix ─────────────────────────────────────────── */
+/* Make the ColorPicker visible in dark mode */
+.color-picker {
+    -fx-background-color: -fx-bg-input;
+    -fx-border-color: -fx-border-default;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: -fx-text-primary;
+}
+.color-picker .color-picker-label {
+    -fx-text-fill: -fx-text-primary;
+}
+.color-picker .arrow-button {
+    -fx-background-color: -fx-bg-highlight;
+    -fx-background-radius: 0 6px 6px 0;
+}
+.color-picker .arrow-button .arrow {
+    -fx-background-color: -fx-text-secondary;
+}
+.color-picker:hover {
+    -fx-border-color: -fx-border-strong;
+}
+.color-picker .color-rect-pane {
+    -fx-background-color: -fx-bg-input;
+}
+/* Light mode: reset ColorPicker to default look */
+.root.light-mode .color-picker {
+    -fx-background-color: -fx-bg-input;
+    -fx-border-color: -fx-border-default;
+    -fx-text-fill: -fx-text-primary;
+}
+.root.light-mode .color-picker .color-picker-label {
+    -fx-text-fill: -fx-text-primary;
 }

@@ -28,9 +28,6 @@
         <Button fx:id="homeBtn" text="Home" styleClass="nav-item" onAction="#onHome" maxWidth="Infinity">
             <graphic><FontIcon iconLiteral="fas-home" iconSize="16"/></graphic>
         </Button>
-        <Button fx:id="searchBtn" text="Search" styleClass="nav-item" onAction="#onSearch" maxWidth="Infinity">
-            <graphic><FontIcon iconLiteral="fas-search" iconSize="16"/></graphic>
-        </Button>
         <Button fx:id="albumsBtn" text="Albums" styleClass="nav-item" onAction="#onAlbums" maxWidth="Infinity">
             <graphic><FontIcon iconLiteral="fas-compact-disc" iconSize="16"/></graphic>
         </Button>

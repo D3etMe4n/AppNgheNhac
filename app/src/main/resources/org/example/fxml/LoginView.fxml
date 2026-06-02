@@ -14,7 +14,8 @@
 <StackPane id="loginRoot"
            xmlns="http://javafx.com/javafx/21"
            xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="org.example.controller.LoginController">
+           fx:controller="org.example.controller.LoginController"
+           maxWidth="Infinity" maxHeight="Infinity">
 
     <!-- Centered login card -->
     <VBox id="loginCard" alignment="CENTER" spacing="0">

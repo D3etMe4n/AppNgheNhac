@@ -23,7 +23,6 @@ import java.util.List;
 public class SidebarController {
 
     @FXML private Button   homeBtn;
-    @FXML private Button   searchBtn;
     @FXML private Button   albumsBtn;
     @FXML private Button   artistsBtn;
     @FXML private Button   favoritesBtn;
@@ -104,7 +103,6 @@ public class SidebarController {
     // ─────────────────────────────────────────────────────────────────────────
 
     @FXML private void onHome()      { navigate(MainController.ViewName.HOME); }
-    @FXML private void onSearch()    { navigate(MainController.ViewName.HOME); } // reuse home with search
     @FXML private void onAlbums()    { navigate(MainController.ViewName.ALBUMS); }
     @FXML private void onArtists()   { navigate(MainController.ViewName.ARTISTS); }
     @FXML private void onFavorites() { navigate(MainController.ViewName.FAVORITES); }

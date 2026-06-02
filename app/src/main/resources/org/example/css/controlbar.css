@@ -125,7 +125,7 @@
 
 /* Play / Pause main button */
 #playPauseBtn {
-    -fx-background-color: -fx-text-primary;
+    -fx-background-color: white;
     -fx-background-radius: 50%;
     -fx-min-width: 36px;
     -fx-min-height: 36px;
@@ -136,12 +136,13 @@
     -fx-margin: 0 4px;
 }
 #playPauseBtn .font-icon {
-    -fx-icon-color: -fx-bg-main;
+    -fx-icon-color: #121212;
     -fx-icon-size: 16;
 }
 #playPauseBtn:hover {
     -fx-scale-x: 1.06;
     -fx-scale-y: 1.06;
+    -fx-background-color: #e8e8e8;
 }
 #playPauseBtn:pressed {
     -fx-scale-x: 0.97;
@@ -197,7 +198,8 @@
 
 /* Volume slider */
 #volumeSlider {
-    -fx-pref-width: 90px;
+    -fx-pref-width: 140px;
+    -fx-min-width: 120px;
 }
 #volumeSlider .track {
     -fx-pref-height: 3px;
@@ -245,13 +247,24 @@
     -fx-icon-color: -fx-accent-color;
 }
 
-/* Light mode */
+/* Light mode overrides */
 .root.light-mode #controlBar {
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, -2);
 }
 .root.light-mode #playPauseBtn {
-    -fx-background-color: -fx-text-primary;
+    -fx-background-color: #121212;
 }
 .root.light-mode #playPauseBtn .font-icon {
     -fx-icon-color: white;
+}
+.root.light-mode #playPauseBtn:hover {
+    -fx-background-color: #2a2a2a;
+}
+
+/* Prev/Next icon visibility in dark mode */
+#prevBtn .font-icon, #nextBtn .font-icon {
+    -fx-icon-color: white;
+}
+#shuffleBtn .font-icon, #repeatBtn .font-icon {
+    -fx-icon-color: -fx-text-secondary;
 }
