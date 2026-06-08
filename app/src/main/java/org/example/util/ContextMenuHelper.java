@@ -13,7 +13,7 @@ import java.util.List;
 
 public class ContextMenuHelper {
 
-    public static ContextMenu createSongMenu(Song song, SubsonicClient client) {
+    public static ContextMenu createSongMenu(Song song, SubsonicClient client, Runnable onStarToggled) {
         ContextMenu menu = new ContextMenu();
         menu.getStyleClass().add("custom-context-menu");
         
@@ -55,7 +55,9 @@ public class ContextMenuHelper {
                 },
                 (v) -> {
                     song.starred = currentlyStarred ? null : "now";
-                    // It would require refreshing UI but it updates the object for now
+                    if (onStarToggled != null) {
+                        onStarToggled.run();
+                    }
                 },
                 err -> System.err.println("Could not toggle star: " + err.getMessage())
             );
@@ -65,13 +67,16 @@ public class ContextMenuHelper {
         return menu;
     }
 
+    public static ContextMenu createSongMenu(Song song, SubsonicClient client) {
+        return createSongMenu(song, client, null);
+    }
+
     public static ContextMenu createAlbumMenu(Album album, SubsonicClient client) {
         ContextMenu menu = new ContextMenu();
         menu.getStyleClass().add("custom-context-menu");
         
-        MenuItem playNext = new MenuItem("Phát Album tiếp theo");
-        MenuItem addToQueue = new MenuItem("Thêm Album vào danh sách chờ");
-        MenuItem toggleLike = new MenuItem(album.isStarred() ? "Bỏ yêu thích" : "Yêu thích");
+        MenuItem playNext = new MenuItem("Phát bài hát tiếp theo");
+        MenuItem addToQueue = new MenuItem("Thêm bài hát vào danh sách chờ");
         
         playNext.setOnAction(e -> {
             AsyncTask.run(
@@ -92,23 +97,8 @@ public class ContextMenuHelper {
                 err -> System.err.println("Load album songs failed: " + err.getMessage())
             );
         });
-        
-        toggleLike.setOnAction(e -> {
-            boolean currentlyStarred = album.isStarred();
-            AsyncTask.run(
-                () -> {
-                    if (currentlyStarred) client.unstar("albumId", album.id).join();
-                    else client.star("albumId", album.id).join();
-                    return null;
-                },
-                (v) -> {
-                    album.starred = currentlyStarred ? null : "now";
-                },
-                err -> System.err.println("Could not toggle star: " + err.getMessage())
-            );
-        });
 
-        menu.getItems().addAll(playNext, addToQueue, new SeparatorMenuItem(), toggleLike);
+        menu.getItems().addAll(playNext, addToQueue);
         return menu;
     }
 }

@@ -134,8 +134,20 @@ public class FavoritesController implements ClientAware {
 
         row.setOnContextMenuRequested(e -> {
             if (client != null) {
-                org.example.util.ContextMenuHelper.createSongMenu(song, client)
-                    .show(row, e.getScreenX(), e.getScreenY());
+                org.example.util.ContextMenuHelper.createSongMenu(song, client, () -> {
+                    // Update UI since it was favorited/unfavorited
+                    boolean currentlyStarred = song.isStarred();
+                    starIcon.setIconLiteral(currentlyStarred ? "fas-heart" : "far-heart");
+                    if (!currentlyStarred) {
+                        starBtn.getStyleClass().remove("starred");
+                        songs.remove(song);
+                        buildSongList();
+                        countLabel.setText(songs.size() + " songs");
+                        if (songs.isEmpty()) { scrollPane.setVisible(false); showEmpty(true); }
+                    } else {
+                        if (!starBtn.getStyleClass().contains("starred")) starBtn.getStyleClass().add("starred");
+                    }
+                }).show(row, e.getScreenX(), e.getScreenY());
             }
         });
 
