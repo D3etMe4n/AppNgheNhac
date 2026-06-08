@@ -235,6 +235,26 @@ public class SubsonicClient {
     /**
      * Removes the star (like) from a song, album, or artist.
      */
+    public CompletableFuture<Void> star(String paramName, String id) {
+        return CompletableFuture.runAsync(() -> {
+            try {
+                ensureOk(get("star.view", Map.of(paramName, id)));
+            } catch (Exception e) {
+                throw new RuntimeException("star failed", e);
+            }
+        }, executor);
+    }
+
+    public CompletableFuture<Void> unstar(String paramName, String id) {
+        return CompletableFuture.runAsync(() -> {
+            try {
+                ensureOk(get("unstar.view", Map.of(paramName, id)));
+            } catch (Exception e) {
+                throw new RuntimeException("unstar failed", e);
+            }
+        }, executor);
+    }
+
     public CompletableFuture<Void> unstar(String id) {
         return CompletableFuture.runAsync(() -> {
             try {

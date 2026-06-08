@@ -117,6 +117,13 @@ public class AlbumController implements ClientAware {
             );
         });
 
+        card.setOnContextMenuRequested(e -> {
+            if (client != null) {
+                org.example.util.ContextMenuHelper.createAlbumMenu(album, client)
+                    .show(card, e.getScreenX(), e.getScreenY());
+            }
+        });
+
         return card;
     }
 

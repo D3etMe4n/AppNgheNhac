@@ -132,6 +132,13 @@ public class FavoritesController implements ClientAware {
             }
         });
 
+        row.setOnContextMenuRequested(e -> {
+            if (client != null) {
+                org.example.util.ContextMenuHelper.createSongMenu(song, client)
+                    .show(row, e.getScreenX(), e.getScreenY());
+            }
+        });
+
         // Highlight currently playing song
         PlayerService.getInstance().currentSongProperty().addListener((obs, old, current) -> {
             if (current != null && current.id.equals(song.id)) {

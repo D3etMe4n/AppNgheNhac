@@ -150,6 +150,38 @@ public class PlayerService {
         }
     }
 
+    public void addToQueue(Song song, SubsonicClient client) {
+        this.client = client;
+        addToQueue(song);
+    }
+
+    public void addToQueue(List<Song> songs, SubsonicClient client) {
+        this.client = client;
+        queue.addAll(songs);
+        if (queueIndex < 0) {
+            queueIndex = queue.size() - songs.size();
+            loadAndPlay(queue.get(queueIndex));
+        }
+    }
+
+    public void addNext(Song song, SubsonicClient client) {
+        this.client = client;
+        if (queue.isEmpty() || queueIndex < 0) {
+            addToQueue(song);
+        } else {
+            queue.add(queueIndex + 1, song);
+        }
+    }
+
+    public void addNext(List<Song> songs, SubsonicClient client) {
+        this.client = client;
+        if (queue.isEmpty() || queueIndex < 0) {
+            addToQueue(songs, client);
+        } else {
+            queue.addAll(queueIndex + 1, songs);
+        }
+    }
+
     /** Clears all queued songs and stops playback. */
     public void clearQueue() {
         stopInternal();

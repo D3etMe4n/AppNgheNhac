@@ -102,6 +102,13 @@ public class QueueController {
             });
         }
 
+        row.setOnContextMenuRequested(e -> {
+            if (client != null) {
+                org.example.util.ContextMenuHelper.createSongMenu(song, client)
+                    .show(row, e.getScreenX(), e.getScreenY());
+            }
+        });
+
         return row;
     }
 }
