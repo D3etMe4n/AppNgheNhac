@@ -157,24 +157,20 @@
 } */
 
 #playPauseBtn {
-    -fx-background-color: #aaaaaa; /* fixed color */
-    -fx-background-radius: 4px;    /* remove full circle */
-    -fx-min-width: 36px;
-    -fx-min-height: 36px;
-    -fx-pref-width: 36px;
-    -fx-pref-height: 36px;
+    -fx-background-color: transparent;
     -fx-cursor: hand;
     -fx-padding: 0;
     -fx-margin: 0 4px;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
 }
 #playPauseBtn .font-icon {
     -fx-icon-color: white; /* fixed icon color */
-    -fx-icon-size: 16;
+    -fx-icon-size: 32;
 }
 #playPauseBtn:hover {
-    -fx-scale-x: 1.06;
-    -fx-scale-y: 1.06;
-    -fx-background-color: #2a2a2a; /* fixed hover color */
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
 }
 
 #playPauseBtn:pressed {
@@ -249,16 +245,22 @@
 /* Speed picker (ComboBox styled as text) */
 #speedCombo {
     -fx-background-color: transparent;
-    -fx-text-fill: -fx-text-secondary;
     -fx-border-color: -fx-border-default;
     -fx-border-radius: 4px;
     -fx-background-radius: 4px;
-    -fx-font-size: 11px;
-    -fx-pref-width: 56px;
     -fx-cursor: hand;
 }
+#speedCombo .list-cell {
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-alignment: center;
+    -fx-background-color: transparent;
+    -fx-padding: 2 4;
+}
+#speedCombo .arrow {
+    -fx-background-color: white;
+}
 #speedCombo:hover {
-    -fx-text-fill: -fx-text-primary;
     -fx-border-color: -fx-text-secondary;
 }
 
